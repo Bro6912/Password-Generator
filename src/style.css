@@ -1,274 +1,416 @@
-/* --- Global Styles & Reset --- */
+:root {
+    --ink: #18211d;
+    --muted: #68736d;
+    --line: #dde3df;
+    --paper: #fbfcfa;
+    --green: #315d4d;
+    --green-dark: #264a3d;
+    --green-soft: #edf3ef;
+}
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background: #3088ba;
-    background: linear-gradient(90deg, rgba(48, 136, 186, 1) 0%, rgba(87, 89, 199, 1) 50%, rgba(83, 237, 237, 1) 100%);
+    margin: 0;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    color: #f8fafc;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background:
+        linear-gradient(rgba(39, 74, 61, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39, 74, 61, 0.035) 1px, transparent 1px),
+        #f2f5f1;
+    background-size: 28px 28px;
 }
 
-/* --- Container & Card Layout --- */
+button,
+input {
+    font: inherit;
+}
 
-.container {
-    width: 100%;
-    max-width: 480px;
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
 }
 
 .generator-card {
-    background: rgba(30, 41, 59, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 30px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: min(520px, 100%);
+    padding: 36px;
+    background: var(--paper);
+    border: 1px solid #dfe5e1;
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(31, 48, 40, 0.10), 0 2px 8px rgba(31, 48, 40, 0.04);
 }
 
-h2 {
-    text-align: center;
-    margin-bottom: 24px;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1px;
-    color: #38bdf8;
-}
-
-/* --- Password Display Area --- */
-
-.display-container {
-    display: flex;
-    background: #0f172a;
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    border: 1px solid #334155;
-    align-items: center;
-}
-
-#password-display {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #f1f5f9;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.25rem;
-    font-weight: bold;
-    padding-right: 10px;
-    width: 100%;
-}
-
-#copy-btn {
-    background: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-}
-
-#copy-btn:hover {
-    background: #0ea5e9;
-    transform: scale(1.03);
-}
-
-#copy-btn:active {
-    transform: scale(0.97);
-}
-
-/* --- Password Strength Indicator --- */
-
-.strength-container {
+.card-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    margin-bottom: 24px;
-    color: #94a3b8;
+    gap: 14px;
+    margin-bottom: 28px;
 }
 
-#strength-text {
-    font-weight: bold;
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.brand-mark svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eyebrow {
+    margin: 0 0 3px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
+h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 5vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.display-panel {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 9px 9px 16px;
+    border: 1px solid #ccd6d0;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.display-panel:focus-within {
+    border-color: #819c90;
+    box-shadow: 0 0 0 3px rgba(49, 93, 77, 0.09);
+}
+
+#password-display {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Cascadia Mono", "Courier New", monospace;
+    font-size: clamp(1rem, 4vw, 1.18rem);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+#password-display::placeholder {
+    color: #9aa49e;
+}
+
+#copy-btn {
+    height: 52px;
+    min-width: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+#copy-btn svg,
+.btn-primary svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#copy-btn:hover {
+    background: #dfeadf;
+}
+
+#copy-btn:active,
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+#copy-btn.copied {
+    background: var(--green);
+    color: #fff;
+}
+
+.strength-row {
+    margin: 16px 2px 23px;
+}
+
+.strength-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.strength-label strong {
+    color: var(--green);
+}
+
 .strength-meter {
-    flex: 0.6;
-    height: 6px;
-    background: #334155;
-    border-radius: 3px;
+    height: 5px;
     overflow: hidden;
+    border-radius: 999px;
+    background: #e7ebe8;
 }
 
 #strength-bar {
     height: 100%;
-    width: 0%;
-    background: #ef4444;
-    transition: all 0.3s ease-in-out;
+    width: 100%;
+    border-radius: inherit;
+    background: #2f8063;
+    transition: width 220ms ease, background-color 220ms ease;
 }
 
-/* --- Controls & Inputs --- */
+.divider {
+    height: 1px;
+    margin-bottom: 22px;
+    background: var(--line);
+}
 
 .control-group {
-    margin-bottom: 20px;
+    margin-bottom: 21px;
 }
 
 .slider-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
-    color: #cbd5e1;
-    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.slider-header label {
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 #length-val {
-    color: #38bdf8;
-    font-weight: bold;
+    min-width: 42px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-family: "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.86rem;
+    font-weight: 800;
 }
 
-/* Range Slider Custom Styling */
-
 input[type="range"] {
-    -webkit-appearance: none;
+    --range-progress: 26.0869565%;
     width: 100%;
-    height: 6px;
-    background: #334155;
-    border-radius: 5px;
+    height: 5px;
+    margin: 7px 0 5px;
+    appearance: none;
+    border-radius: 999px;
     outline: none;
+    background: linear-gradient(to right, var(--green) var(--range-progress), #dde3df var(--range-progress));
 }
 
 input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
     width: 18px;
     height: 18px;
+    appearance: none;
+    border: 3px solid #fff;
     border-radius: 50%;
-    background: #38bdf8;
-    cursor: pointer;
-    transition: transform 0.1s;
+    background: var(--green);
+    box-shadow: 0 1px 5px rgba(24, 33, 29, 0.28);
+    cursor: grab;
 }
 
-input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 1px 5px rgba(24, 33, 29, 0.28);
+    cursor: grab;
 }
 
-/* --- Options Checkbox Grid --- */
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #98a29d;
+    font-size: 0.68rem;
+}
 
 .options-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+
+.options-grid legend {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 .option-checkbox {
+    min-height: 62px;
     display: flex;
     align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
     cursor: pointer;
-    user-select: none;
-    color: #cbd5e1;
-    font-size: 0.9rem;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.option-checkbox:has(input:checked) {
+    border-color: #bdccc4;
+    background: #f7faf8;
 }
 
 .option-checkbox input {
-    display: none; /* Hide standard input */
-
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
-/* Custom Checkbox Design */
-
 .custom-check {
-    width: 18px;
-    height: 18px;
-    border: 2px solid #64748b;
-    border-radius: 4px;
-    margin-right: 10px;
-    display: inline-block;
-    position: relative;
-    transition: all 0.2s ease;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border: 1.5px solid #adb8b2;
+    border-radius: 5px;
+    background: #fff;
+    transition: all 140ms ease;
 }
 
 .option-checkbox input:checked + .custom-check {
-    background: #38bdf8;
-    border-color: #38bdf8;
+    border-color: var(--green);
+    background: var(--green);
 }
 
 .option-checkbox input:checked + .custom-check::after {
     content: "";
-    position: absolute;
-    left: 5px;
-    top: 1px;
     width: 4px;
-    height: 9px;
-    border: solid #0f172a;
+    height: 8px;
+    border: solid #fff;
     border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+    transform: translateY(-1px) rotate(45deg);
 }
 
-/* --- Error Messaging --- */
+.option-checkbox strong,
+.option-checkbox small {
+    display: block;
+}
+
+.option-checkbox strong {
+    margin-bottom: 2px;
+    font-size: 0.82rem;
+}
+
+.option-checkbox small {
+    color: var(--muted);
+    font-family: "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.72rem;
+}
 
 #error-message {
-    color: #f87171;
-    font-size: 0.85rem;
-    margin-bottom: 15px;
+    margin: 0 0 12px;
+    color: #b44b43;
+    font-size: 0.82rem;
     text-align: center;
-    transition: all 0.3s ease;
 }
 
 .error-hidden {
-    visibility: hidden;
-    opacity: 0;
-    height: 0;
-    margin-bottom: 0 !important;
+    display: none;
 }
-
-/* --- Main CTA Button --- */
 
 .btn-primary {
     width: 100%;
-    background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 750;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-    transition: all 0.2s ease;
+    box-shadow: 0 8px 18px rgba(49, 93, 77, 0.16);
+    transition: background 160ms ease, transform 120ms ease, box-shadow 160ms ease;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    background: var(--green-dark);
+    box-shadow: 0 10px 22px rgba(49, 93, 77, 0.22);
 }
 
-.btn-primary:active {
-    transform: scale(0.98);
-}
+@media (max-width: 480px) {
+    .page-shell {
+        align-items: start;
+        padding: 14px;
+    }
 
-/* --- Responsive Adjustments --- */
+    .generator-card {
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
 
-@media (max-width: 400px) {
+    .card-header {
+        margin-bottom: 22px;
+    }
+
+    .display-panel {
+        align-items: stretch;
+    }
+
+    #copy-btn {
+        min-width: 52px;
+    }
+
+    #copy-btn span {
+        display: none;
+    }
+
     .options-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
-    }
-    
-    .generator-card {
-        padding: 20px;
     }
 }

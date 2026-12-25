@@ -8,71 +8,87 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="/Assets/icons8-key.gif" type="image/gif">
-
-
 </head>
 <body>
+    <main class="page-shell">
+        <section class="generator-card" aria-labelledby="page-title">
+            <header class="card-header">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="img">
+                        <path d="M7.5 10V7.5a4.5 4.5 0 1 1 9 0V10M6 10h12v9H6zM12 13v3"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="eyebrow">Security tool</p>
+                    <h1 id="page-title">Password generator</h1>
+                </div>
+            </header>
 
-    <div class="container">
-        <div class="generator-card">
-            <h2>Password Generator</h2>
-            
-            <div class="display-container">
-                <input type="text" id="password-display" readonly placeholder="Click Generate or change options">
-                <button id="copy-btn" title="Copy to Clipboard">
+            <div class="display-panel">
+                <input type="text" id="password-display" readonly aria-label="Generated password" placeholder="Generated password">
+                <button id="copy-btn" type="button" title="Copy to clipboard" aria-label="Copy password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                    </svg>
                     <span id="copy-text">Copy</span>
                 </button>
             </div>
 
-            <div class="strength-container">
-                <span>Strength:</span>
-                <span id="strength-text">Weak</span>
-                <div class="strength-meter">
+            <div class="strength-row" aria-live="polite">
+                <div class="strength-label">
+                    <span>Password strength</span>
+                    <strong id="strength-text">Strong</strong>
+                </div>
+                <div class="strength-meter" aria-hidden="true">
                     <div id="strength-bar"></div>
                 </div>
             </div>
 
-            <div class="controls">
-                <div class="control-group">
-                    <div class="slider-header">
-                        <label for="length-slider">Password Length</label>
-                        <span id="length-val">16</span>
-                    </div>
-                    <input type="range" id="length-slider" min="4" max="50" value="16">
+            <div class="divider"></div>
+
+            <div class="control-group">
+                <div class="slider-header">
+                    <label for="length-slider">Password length</label>
+                    <output id="length-val" for="length-slider">16</output>
                 </div>
-
-                <div class="options-grid">
-                    <label class="option-checkbox">
-                        <input type="checkbox" id="uppercase" checked>
-                        <span class="custom-check"></span>
-                        Uppercase (A-Z)
-                    </label>
-                    
-                    <label class="option-checkbox">
-                        <input type="checkbox" id="lowercase" checked>
-                        <span class="custom-check"></span>
-                        Lowercase (a-z)
-                    </label>
-                    
-                    <label class="option-checkbox">
-                        <input type="checkbox" id="numbers" checked>
-                        <span class="custom-check"></span>
-                        Numbers (0-9)
-                    </label>
-                    
-                    <label class="option-checkbox">
-                        <input type="checkbox" id="symbols">
-                        <span class="custom-check"></span>
-                        Symbols (!@#$)
-                    </label>
-                </div>
-
-                <p id="error-message" class="error-hidden">Please select at least one character type!</p>
-
-                <button id="generate-btn" class="btn-primary">Generate Password</button>
+                <input type="range" id="length-slider" min="4" max="50" value="16">
+                <div class="range-labels" aria-hidden="true"><span>4</span><span>50</span></div>
             </div>
-        </div>
-    </div>
+
+            <fieldset class="options-grid">
+                <legend>Characters</legend>
+                <label class="option-checkbox">
+                    <input type="checkbox" id="uppercase" checked>
+                    <span class="custom-check"></span>
+                    <span><strong>Uppercase</strong><small>A-Z</small></span>
+                </label>
+                <label class="option-checkbox">
+                    <input type="checkbox" id="lowercase" checked>
+                    <span class="custom-check"></span>
+                    <span><strong>Lowercase</strong><small>a-z</small></span>
+                </label>
+                <label class="option-checkbox">
+                    <input type="checkbox" id="numbers" checked>
+                    <span class="custom-check"></span>
+                    <span><strong>Numbers</strong><small>0-9</small></span>
+                </label>
+                <label class="option-checkbox">
+                    <input type="checkbox" id="symbols">
+                    <span class="custom-check"></span>
+                    <span><strong>Symbols</strong><small>!@#$</small></span>
+                </label>
+            </fieldset>
+
+            <p id="error-message" class="error-hidden" role="alert">Select at least one character type</p>
+            <button id="generate-btn" type="button" class="btn-primary">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"></path>
+                </svg>
+                Generate password
+            </button>
+        </section>
+    </main>
 
     <script src="script.js"></script>
 </body>
